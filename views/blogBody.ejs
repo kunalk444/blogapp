@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <%- include("partials/head") %>
+</head>
+<body>
+    <%- include("partials/nav") %>
+    <div class="mt-3" style="margin-left: 40px;">
+        <h1><%= blogData.title %></h1>
+        <img src="<%= blogData.coverImage%>" width="100vw" height="100vw">
+        <pre class="mt-4"><%= blogData.body %></pre>
+    </div>
+    <div class="mt-4">
+        <img src="<%= blogData.createdBy.profilePic %>" width="70vw">  <%= blogData.createdBy.fullname%>
+    </div>
+    <div class="mt-4">
+        <h2>Comments(<%= commentData.length %>)</h2>
+        <% if (locals.user) { %>
+            <form method="post" action="/blog/comments/<%= blogData._id %>">
+                <input type="text" class="form-control" 
+                id="content" name="content"
+                placeholder="Enter your comment....">
+                <button type="submit" class="mt-2">Post</button>
+            </form>
+        <% } %>
+        <div class="mt-4">
+            <% commentData.forEach(comment => { %>
+                <div class="d-flex align-items-center gap-2">
+                <img src="<%= comment.userId.profilePic %>" width="40px" class="rounded-circle" />
+                <h5 class="mb-0"><%= comment.userId.fullname %></h5>
+                <p class="mb-0"><%= comment.timeAgo %></p>
+                </div>
+                <pre><h5><%= comment.content %></h5></pre>
+                
+            <% }) %>
+        </div>
+    </div>
+    <%- include("partials/script") %>
+</body>
+</html>
